@@ -18,7 +18,7 @@ import palette as P  # noqa: E402
 errs, notes = [], []
 def err(m): errs.append(m)
 
-skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+skill = (ROOT / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
 docs = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in sorted((ROOT / "references").glob("*.md"))}
 
 # 1. frontmatter and length
