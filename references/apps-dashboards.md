@@ -7,7 +7,7 @@ On screens people work in, ambition shows as precision and restraint. The moment
 - The app fills the viewport: sidebar 240–280, fluid content capped around 1440–1600, page padding 24–32. Never shrink an app into a narrow centred column.
 - Top bar or page header 56–64 tall.
 - Navigation is the densest part: rows 32–36 tall, 2–4 between them. A section label sits closer to its own items than to the section above it (about 24 above, 8 below). Measure the sidebar after building, because it is where spacing breaks most often.
-- The title names the context (the page name or the period), never a greeting like "Welcome back, Sam!".
+- The title names the context (the page name or the period), never a greeting like "Welcome back, Hasan!".
 
 ## Colour
 
