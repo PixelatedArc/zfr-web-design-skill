@@ -119,7 +119,7 @@ Principles that hold throughout:
 
 ### 5. Assets
 
-- **Photographs**: the Unsplash connector. Search for the subject's physical thing, not the category ("hands kneading dough on a floured steel bench", not "bakery"). One decisive photo beats five average ones. Never pass stock off as the client's own team or product. Say which images are stand-ins.
+- **Photographs**: the Unsplash connector, plus Pixabay, Pexels, Openverse, Wikimedia Commons, The Met and the Art Institute of Chicago through `references/stock-images.md` (endpoints, keys, licence rules; download, never hotlink). Search for the subject's physical thing, not the category ("hands kneading dough on a floured steel bench", not "bakery"). One decisive photo beats five average ones. Never pass stock off as the client's own team or product. Say which images are stand-ins.
 - **Icons are always SVG.** Use inline `<svg>` code in HTML and React, or an uploaded `.svg` asset or an HTML Embed of the SVG in Webflow. Never use icon fonts (Font Awesome, Material Icons font), PNG or JPG icons, emoji or Unicode glyphs. Get the SVG from the allsvgicons connector (`get_icon`) or the project's set, or draw a custom one as clean SVG paths. Every icon uses `fill="currentColor"` or `stroke="currentColor"` so it takes the text colour, has a `viewBox`, has no hard-coded width or height inside the file, and gets `aria-hidden="true"` when decorative. Use one family, one stroke and one size per role. Every card gets its own relevant icon. No emoji or Unicode glyphs as icons. Often the better answer is no icon.
 - **Generated images**: load the `image-generation` skill. Show the prompt to the user before generating.
 - **Inspiration**: Motionsites, the awesome-design-md DESIGN.md files and reference sites are a bar for craft level. Take their qualities (finish, commitment, pacing), never their layout, copy or signature effect.
@@ -192,6 +192,7 @@ Sources disagree on some details. These are the decisions for this skill:
 | `references/fix-existing.md` | Fixing or unslopping an existing screen, URL or screenshot |
 | `references/apps-dashboards.md` | Apps, dashboards, admin panels, tables and charts |
 | `references/visuals.md` | Choosing, searching, generating or placing the hero visual or a bright moment |
+| `references/stock-images.md` | Finding photos, illustrations or public-domain artwork beyond Unsplash: sources, endpoints, licences |
 | `references/rtl.md` | Urdu, Arabic, Persian or Hebrew screens |
 | `references/anti-slop.md` | Auditing an existing page or the final check: the catalogue of AI tells and their fixes |
 | `references/craft-floor.md` | Before writing UI code: values for spacing, type, colour, radius, depth and states |

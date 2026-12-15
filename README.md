@@ -44,6 +44,7 @@ Just ask for design work, for example:
   - Playwright, to render and check pages
   - Figma, for Figma output
   - an SVG icon source and Unsplash, for icons and photos
+- Optional free API keys as environment variables, for more photo sources (see `references/stock-images.md`): `PIXABAY_API_KEY`, `PEXELS_API_KEY`. Openverse, Wikimedia Commons, The Met and the Art Institute of Chicago need no key.
   - Webflow, for Webflow builds
 
 ## Layout

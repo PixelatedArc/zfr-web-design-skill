@@ -7,7 +7,7 @@ Read this before choosing or making the hero visual or any bright moment. Partly
 1. **Does the screen need one?** Dashboards, settings and most app screens don't. Landing heroes and empty states usually do.
 2. **Write it as one sentence** from the world and the character before searching or generating. If you can't, the idea isn't clear yet. (Shape examples only, never reuse them: backups → a small lighthouse on a dark rocky coast, its beam into fog; meditation → a cup of tea steaming on a windowsill at first light.)
 3. **Show the product** when there's no photograph to carry the hero: a preview built in code of the one moment that proves the headline, not the whole app. A scheduling tool shows one week with a booked slot; a code-review tool, one diff with a comment. Use plausible data, labelled as placeholder.
-4. **Photographs** come from the Unsplash connector, searched by the physical subject. One decisive photo beats five average ones.
+4. **Photographs** come from the Unsplash connector or the sources in `stock-images.md` (Pixabay, Pexels, Openverse, Commons, The Met, Art Institute of Chicago), searched by the physical subject. One decisive photo beats five average ones.
 
 Avoid unless the product is literally about them: glossy blobs, orbs, nebulas, liquid chrome, floating cubes, neon circuits, holograms, glowing brains, robots, rockets, crystals.
 
