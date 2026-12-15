@@ -1,0 +1,1358 @@
+{
+ "version": "2026-12-15",
+ "about": "Multiple-choice design questionnaire for the ZFR Web Design skill. Use scripts/questionnaire.py to print rounds for AskUserQuestion, show the plain-text version, or validate. Labels are what the user sees and what answers are matched on; 'value' is for your own notes; 'styles' are ids in references/styles.md; 'maps_to' names the direction-card field the answer fills.",
+ "limits": {
+  "questions_per_round": 4,
+  "options_min": 2,
+  "options_max": 4,
+  "header_max_chars": 12,
+  "label_max_words": 5
+ },
+ "modes": {
+  "quick": {
+   "description": "One round (plus the redesign follow-up if relevant). For small jobs or when the user wants to move fast.",
+   "rounds": [
+    "quick",
+    "redesign"
+   ]
+  },
+  "standard": {
+   "description": "Three core rounds plus follow-ups: project, personality and colour, with style picks when a named style is chosen.",
+   "rounds": [
+    "project",
+    "redesign",
+    "personality",
+    "family",
+    "style",
+    "colour"
+   ]
+  },
+  "deep": {
+   "description": "About six core rounds plus follow-ups and references: everything in standard, then palette picks, type and layout, details, 3D and motion.",
+   "rounds": [
+    "project",
+    "redesign",
+    "personality",
+    "family",
+    "style",
+    "colour",
+    "palettes",
+    "type-layout",
+    "details",
+    "three-d-motion",
+    "three-d-kind",
+    "references"
+   ]
+  }
+ },
+ "rounds": [
+  {
+   "id": "quick",
+   "title": "Quick start",
+   "questions": [
+    "target",
+    "start",
+    "quick_look",
+    "theme"
+   ]
+  },
+  {
+   "id": "project",
+   "title": "Project",
+   "questions": [
+    "target",
+    "surface",
+    "start",
+    "goal"
+   ]
+  },
+  {
+   "id": "redesign",
+   "title": "Redesign amount",
+   "questions": [
+    "change",
+    "keep"
+   ]
+  },
+  {
+   "id": "personality",
+   "title": "Personality",
+   "questions": [
+    "tone",
+    "price",
+    "era",
+    "route"
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Style family",
+   "questions": [
+    "family"
+   ]
+  },
+  {
+   "id": "style",
+   "title": "Style",
+   "questions": [
+    "style_clean",
+    "style_depth",
+    "style_bold",
+    "style_themed"
+   ]
+  },
+  {
+   "id": "colour",
+   "title": "Colour",
+   "questions": [
+    "theme",
+    "ratio",
+    "mood",
+    "harmony"
+   ]
+  },
+  {
+   "id": "palettes",
+   "title": "Palette picks",
+   "questions": [
+    "palette_pick"
+   ]
+  },
+  {
+   "id": "type-layout",
+   "title": "Type and layout",
+   "questions": [
+    "typevoice",
+    "headlines",
+    "layout",
+    "density"
+   ]
+  },
+  {
+   "id": "details",
+   "title": "Details",
+   "questions": [
+    "corners",
+    "depth",
+    "imagery",
+    "icons"
+   ]
+  },
+  {
+   "id": "three-d-motion",
+   "title": "3D and motion",
+   "questions": [
+    "three_d",
+    "motion",
+    "motion_feel"
+   ]
+  },
+  {
+   "id": "three-d-kind",
+   "title": "3D kind",
+   "questions": [
+    "three_d_kind"
+   ]
+  },
+  {
+   "id": "references",
+   "title": "References (ask in chat)",
+   "questions": [
+    "references",
+    "extra_avoid"
+   ]
+  }
+ ],
+ "questions": {
+  "target": {
+   "header": "Output",
+   "question": "Where should the design end up?",
+   "multiSelect": false,
+   "maps_to": "Build target",
+   "options": [
+    {
+     "label": "Code (HTML/React)",
+     "description": "A working page in code, rendered and checked in a real browser at desktop and mobile sizes.",
+     "value": "code"
+    },
+    {
+     "label": "Webflow site",
+     "description": "Direction set here, then built in Webflow with your Webflow build skill.",
+     "value": "webflow"
+    },
+    {
+     "label": "Figma design",
+     "description": "Editable Figma screens with colour variables, text styles and components.",
+     "value": "figma"
+    },
+    {
+     "label": "Figma, then code",
+     "description": "Approve the design in Figma first, then build it in code from the same tokens.",
+     "value": "figma-then-code"
+    }
+   ]
+  },
+  "start": {
+   "header": "Starting",
+   "question": "What are we starting from?",
+   "multiSelect": false,
+   "maps_to": "Path",
+   "options": [
+    {
+     "label": "New from scratch",
+     "description": "No existing design to inherit.",
+     "value": "new"
+    },
+    {
+     "label": "Redesign a site",
+     "description": "You share an existing site; the new design changes it by about 70-80% unless you set a different amount.",
+     "value": "redesign"
+    },
+    {
+     "label": "Fix an AI build",
+     "description": "A Bolt, Lovable or v0 page that looks generic: audit it and unslop it.",
+     "value": "fix"
+    },
+    {
+     "label": "Extend existing site",
+     "description": "New pages or sections that match what's there, following the Home page's patterns.",
+     "value": "extend"
+    }
+   ]
+  },
+  "quick_look": {
+   "header": "Look",
+   "question": "Which overall look should I aim for? (Other: name any style, for example Y2K, Neo Deco or Japandi)",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "options": [
+    {
+     "label": "From your product (Recommended)",
+     "description": "I derive the look from your product's own world instead of a named style.",
+     "value": "derive"
+    },
+    {
+     "label": "Clean & minimal",
+     "description": "Swiss grid, editorial, flat colour-block, big-type minimalism.",
+     "value": "clean",
+     "preview": "┌────────────────────────────────────┐\n│ Fresh bread, baked by seven        │\n│ ────────────────────────           │\n│                                    │\n│ Order before midnight and pick     │\n│ up at the counter from 7am.        │\n│                                    │\n│ [ Reserve a loaf ]                 │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Depth & tactile",
+     "description": "Glass, clay, modern skeuomorphism, soft UI.",
+     "value": "depth",
+     "preview": "┌────────────────────────────────────┐\n│ ░░░░░░ photo backdrop ░░░░░░░░░░   │\n│ ░░ ╭──────────────────────╮ ░░░░   │\n│ ░░ │ frosted / clay panel │ ░░░░   │\n│ ░░ │ ( Reserve a loaf )   │ ░░░░   │\n│ ░░ ╰──────────────────────╯ ░░░░   │\n│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Bold & expressive",
+     "description": "Neo-brutalism, raw brutalism, maximalism, kinetic type.",
+     "value": "bold",
+     "preview": "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ FRESH BREAD                        ┃\n┃ BY SEVEN EVERY DAY                 ┃\n┃                                    ┃\n┃ ┌──────────────────┐               ┃\n┃ │ RESERVE A LOAF   │█              ┃\n┃ └──────────────────┘█              ┃\n┃  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀              ┃\n┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+    }
+   ]
+  },
+  "theme": {
+   "header": "Theme",
+   "question": "Light or dark?",
+   "multiSelect": false,
+   "maps_to": "Palette",
+   "options": [
+    {
+     "label": "Decide from use (Recommended)",
+     "description": "I choose from where and when people use it: room light, time of day, screen.",
+     "value": "scene"
+    },
+    {
+     "label": "Light",
+     "description": "Light grounds (white, stone or a tinted light colour; never cream).",
+     "value": "light"
+    },
+    {
+     "label": "Dark",
+     "description": "Dark grounds with off-white text; true black for media and night use.",
+     "value": "dark",
+     "styles": [
+      "dark-oled"
+     ]
+    },
+    {
+     "label": "Both, with a toggle",
+     "description": "Designed light and dark versions, each composed, not inverted.",
+     "value": "both"
+    }
+   ]
+  },
+  "surface": {
+   "header": "Surface",
+   "question": "What are we designing?",
+   "multiSelect": false,
+   "maps_to": "Mode",
+   "options": [
+    {
+     "label": "Landing page",
+     "description": "One page that persuades: a launch, campaign, service or product.",
+     "value": "persuade"
+    },
+    {
+     "label": "Multi-page website",
+     "description": "A full site: home, services, about, contact and so on.",
+     "value": "persuade-read"
+    },
+    {
+     "label": "App or dashboard",
+     "description": "A tool people operate: screens, tables, forms, charts.",
+     "value": "operate"
+    },
+    {
+     "label": "Portfolio or showcase",
+     "description": "The work leads and the interface steps back.",
+     "value": "experience"
+    }
+   ]
+  },
+  "goal": {
+   "header": "Main goal",
+   "question": "What is the one job this design must do?",
+   "multiSelect": false,
+   "maps_to": "Thesis",
+   "options": [
+    {
+     "label": "Bookings or leads",
+     "description": "Get people to book, call, request a quote or sign up.",
+     "value": "convert"
+    },
+    {
+     "label": "Sell products",
+     "description": "Browse, compare and buy.",
+     "value": "sell"
+    },
+    {
+     "label": "Explain the product",
+     "description": "Make a complex product understood quickly.",
+     "value": "explain"
+    },
+    {
+     "label": "Build trust",
+     "description": "Show credibility, track record and the people behind it.",
+     "value": "trust"
+    }
+   ]
+  },
+  "change": {
+   "header": "Change",
+   "question": "How far should the redesign move from the current site? It never becomes the opposite of it. (Other: type an exact percentage)",
+   "multiSelect": false,
+   "maps_to": "Change budget",
+   "when": {
+    "question": "start",
+    "in": [
+     "Redesign a site"
+    ]
+   },
+   "options": [
+    {
+     "label": "About 75% (Recommended)",
+     "description": "Change 7-8 of 10 visual dimensions and keep 2-3 strengths of the current site.",
+     "value": 75
+    },
+    {
+     "label": "Light refresh, ~40%",
+     "description": "Keep layout and type; renew colour, imagery and details.",
+     "value": 40
+    },
+    {
+     "label": "Near-rebuild, ~90%",
+     "description": "Almost every visual dimension changes; logo, content and character stay.",
+     "value": 90
+    }
+   ]
+  },
+  "keep": {
+   "header": "Must keep",
+   "question": "What must stay from the current site? Logo, name and content always stay.",
+   "multiSelect": true,
+   "maps_to": "Change budget",
+   "when": {
+    "question": "start",
+    "in": [
+     "Redesign a site"
+    ]
+   },
+   "options": [
+    {
+     "label": "Brand colours",
+     "description": "Keep the palette (lightness and ratio may still be tuned).",
+     "value": "colour"
+    },
+    {
+     "label": "Fonts",
+     "description": "Keep the type families.",
+     "value": "type"
+    },
+    {
+     "label": "Photography",
+     "description": "Keep the photos and their treatment.",
+     "value": "imagery"
+    },
+    {
+     "label": "Layout & structure",
+     "description": "Keep the grid and section shapes.",
+     "value": "layout"
+    }
+   ]
+  },
+  "tone": {
+   "header": "Tone",
+   "question": "How should it feel?",
+   "multiSelect": false,
+   "maps_to": "Character",
+   "options": [
+    {
+     "label": "Calm & assured",
+     "description": "Measured, confident, nothing shouts.",
+     "value": "calm"
+    },
+    {
+     "label": "Warm & human",
+     "description": "Friendly, personal, close to the people behind it.",
+     "value": "warm"
+    },
+    {
+     "label": "Bold & energetic",
+     "description": "Loud, fast, high contrast.",
+     "value": "bold"
+    },
+    {
+     "label": "Playful & witty",
+     "description": "Fun, surprising, a little irreverent.",
+     "value": "playful"
+    }
+   ]
+  },
+  "price": {
+   "header": "Price feel",
+   "question": "What price level should it signal?",
+   "multiSelect": false,
+   "maps_to": "Character",
+   "options": [
+    {
+     "label": "Everyday & accessible",
+     "description": "Approachable, good value, for everyone.",
+     "value": "everyday"
+    },
+    {
+     "label": "Mid-market quality",
+     "description": "Considered and reliable without being exclusive.",
+     "value": "mid"
+    },
+    {
+     "label": "Premium",
+     "description": "Clearly better made, and priced like it.",
+     "value": "premium"
+    },
+    {
+     "label": "Luxury",
+     "description": "Rare, exclusive, restrained.",
+     "value": "luxury"
+    }
+   ]
+  },
+  "era": {
+   "header": "Era",
+   "question": "Which time does it belong to?",
+   "multiSelect": false,
+   "maps_to": "World",
+   "options": [
+    {
+     "label": "Contemporary",
+     "description": "Of today.",
+     "value": "now"
+    },
+    {
+     "label": "Timeless classic",
+     "description": "Could have been made any time in the last 50 years.",
+     "value": "timeless"
+    },
+    {
+     "label": "Retro & nostalgic",
+     "description": "A clear past decade: 60s, 70s, 80s, 90s or Y2K.",
+     "value": "retro"
+    },
+    {
+     "label": "Futuristic",
+     "description": "Ahead of now: space age, sci-fi interfaces, new materials.",
+     "value": "future"
+    }
+   ]
+  },
+  "route": {
+   "header": "Look route",
+   "question": "How should we choose the look?",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "options": [
+    {
+     "label": "From your product (Recommended)",
+     "description": "I find the look in your product's own world: its places, tools, materials and print traditions.",
+     "value": "derive"
+    },
+    {
+     "label": "Pick a named style",
+     "description": "Choose a style family next: glassmorphism, claymorphism, neo-brutalism, skeuomorphism and more.",
+     "value": "named"
+    },
+    {
+     "label": "Match my references",
+     "description": "You share sites you like; I take their qualities, never their layout or copy.",
+     "value": "references"
+    },
+    {
+     "label": "Keep existing brand",
+     "description": "Work inside your current brand identity.",
+     "value": "brand"
+    }
+   ]
+  },
+  "family": {
+   "header": "Family",
+   "question": "Which style family?",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "when": {
+    "question": "route",
+    "in": [
+     "Pick a named style"
+    ]
+   },
+   "options": [
+    {
+     "label": "Clean & minimal",
+     "description": "Swiss grid, exaggerated minimalism, editorial, flat, Japandi, type-first, data-dense, Material 3, paper.",
+     "value": "clean",
+     "preview": "┌────────────────────────────────────┐\n│ Fresh bread, baked by seven        │\n│ ────────────────────────           │\n│                                    │\n│ Order before midnight and pick     │\n│ up at the counter from 7am.        │\n│                                    │\n│ [ Reserve a loaf ]                 │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Depth & tactile",
+     "description": "Glass and liquid glass, claymorphism and gummy, modern skeuomorphism, soft UI, chrome, Aqua, spatial.",
+     "value": "depth",
+     "preview": "┌────────────────────────────────────┐\n│ ░░░░░░ photo backdrop ░░░░░░░░░░   │\n│ ░░ ╭──────────────────────╮ ░░░░   │\n│ ░░ │ frosted / clay panel │ ░░░░   │\n│ ░░ │ ( Reserve a loaf )   │ ░░░░   │\n│ ░░ ╰──────────────────────╯ ░░░░   │\n│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Bold & expressive",
+     "description": "Neo-brutalism, raw brutalism, maximalism, Memphis, kinetic type, sports brutalism, dopamine, collage, Bauhaus.",
+     "value": "bold",
+     "preview": "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ FRESH BREAD                        ┃\n┃ BY SEVEN EVERY DAY                 ┃\n┃                                    ┃\n┃ ┌──────────────────┐               ┃\n┃ │ RESERVE A LOAF   │█              ┃\n┃ └──────────────────┘█              ┃\n┃  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀              ┃\n┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+    },
+    {
+     "label": "Themed & crafted",
+     "description": "Retro-futurism, Y2K, cyberpunk HUD, organic, Neo Deco, vintage analog, pixel art, hand-drawn, academia.",
+     "value": "themed",
+     "preview": "┌────────────────────────────────────┐\n│    ╱‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾╲               │\n│   │  FRESH BREAD    │              │\n│   │  ◆ BY SEVEN ◆   │              │\n│   │ ‹ RESERVE ›     │              │\n│   └─────────────────┘              │\n│   a world: deco, space age,        │\n│   HUD, organic, retro...           │\n└────────────────────────────────────┘"
+    }
+   ]
+  },
+  "style_clean": {
+   "header": "Style",
+   "question": "Which clean style? (Other: Japandi, type-first, data-dense, Material 3 Expressive, paper / e-ink)",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "when": {
+    "question": "family",
+    "in": [
+     "Clean & minimal"
+    ]
+   },
+   "typeable": [
+    {
+     "id": "japandi",
+     "name": "Japandi"
+    },
+    {
+     "id": "type-first",
+     "name": "type-first"
+    },
+    {
+     "id": "data-dense",
+     "name": "data-dense"
+    },
+    {
+     "id": "material-expressive",
+     "name": "Material 3 Expressive"
+    },
+    {
+     "id": "paper",
+     "name": "paper / e-ink"
+    }
+   ],
+   "options": [
+    {
+     "label": "Swiss grid",
+     "description": "Strict 12-column grid, one strong sans, hard rules, one signal colour.",
+     "value": "swiss",
+     "styles": [
+      "swiss"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ────────────────────────────────   │\n│ Fresh bread                        │\n│ baked by seven                     │\n│                                    │\n│ Order before midnight.             │\n│ [■ Reserve ]                       │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Exaggerated minimalism",
+     "description": "Enormous type, huge empty space, one accent.",
+     "value": "exaggerated-minimal",
+     "styles": [
+      "exaggerated-minimal"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│                                    │\n│ FRESH                              │\n│ BREAD                              │\n│ BY SEVEN                           │\n│                                    │\n│ [ Reserve ]                        │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Editorial magazine",
+     "description": "Print pacing: asymmetric columns, serif, drop caps, captions.",
+     "value": "editorial",
+     "styles": [
+      "editorial"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ Fresh bread by seven               │\n│ every day                          │\n│                                    │\n│ O rder before   │ caption          │\n│   midnight and  │ under the        │\n│   pick up...    │ photo            │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Flat colour-block",
+     "description": "Solid colour fields, no shadows, bold sans.",
+     "value": "flat",
+     "styles": [
+      "flat"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ████████████████████████████████   │\n│ ██ Fresh bread by seven ████████   │\n│ ██ [ Reserve a loaf ] ██████████   │\n│ ████████████████████████████████   │\n└────────────────────────────────────┘"
+    }
+   ]
+  },
+  "style_depth": {
+   "header": "Style",
+   "question": "Which tactile style? (Other: chrome / liquid metal, Aqua gloss, dimensional layering, spatial UI)",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "when": {
+    "question": "family",
+    "in": [
+     "Depth & tactile"
+    ]
+   },
+   "typeable": [
+    {
+     "id": "chrome",
+     "name": "chrome / liquid metal"
+    },
+    {
+     "id": "aqua",
+     "name": "Aqua gloss"
+    },
+    {
+     "id": "dimensional",
+     "name": "dimensional layering"
+    },
+    {
+     "id": "spatial",
+     "name": "spatial UI"
+    }
+   ],
+   "options": [
+    {
+     "label": "Glass / liquid glass",
+     "description": "Frosted translucent panels over a real photo; Apple's liquid glass for floating controls.",
+     "value": "glass",
+     "styles": [
+      "glass",
+      "liquid-glass"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ░░░░░░ photo backdrop ░░░░░░░░░░   │\n│ ░░ ╭──────────────────────╮ ░░░░   │\n│ ░░ │ frosted / clay panel │ ░░░░   │\n│ ░░ │ ( Reserve a loaf )   │ ░░░░   │\n│ ░░ ╰──────────────────────╯ ░░░░   │\n│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Claymorphism / gummy",
+     "description": "Inflated, toy-like soft 3D surfaces; gummy is the glossy jelly version.",
+     "value": "clay",
+     "styles": [
+      "clay"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│   ╭────────────────────────╮       │\n│   │  Fresh bread by seven  │       │\n│   │                        │       │\n│   │   ( Reserve a loaf )   │       │\n│   ╰────────────────────────╯       │\n│     ‾‾‾‾‾‾‾ soft shadow ‾‾‾‾       │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Modern skeuomorphism",
+     "description": "Real materials where they help: metal, wood, paper, physical controls.",
+     "value": "skeuo",
+     "styles": [
+      "skeuo"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ╔══════════════════════════════╗   │\n│ ║ ◉ POWER     ▣ ▣ ▣  ◐ volume  ║   │\n│ ║ ┌──────────┐  machined metal ║   │\n│ ║ │ Reserve  │  wood, paper    ║   │\n│ ╚══════════════════════════════╝   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Soft UI / neumorphism",
+     "description": "Controls extruded from the background with soft light and shade.",
+     "value": "soft-ui",
+     "styles": [
+      "soft-ui"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│                                    │\n│    ╭──────────────────────╮        │\n│    │ Fresh bread by seven │        │\n│    ╰──────────────────────╯        │\n│      ((  Reserve  ))               │\n│                                    │\n└────────────────────────────────────┘"
+    }
+   ]
+  },
+  "style_bold": {
+   "header": "Style",
+   "question": "Which bold style? (Other: Memphis, sports brutalism, dopamine, Superflat pop, collage / scrapbook, Bauhaus poster)",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "when": {
+    "question": "family",
+    "in": [
+     "Bold & expressive"
+    ]
+   },
+   "typeable": [
+    {
+     "id": "memphis",
+     "name": "Memphis"
+    },
+    {
+     "id": "sports-brutalism",
+     "name": "sports brutalism"
+    },
+    {
+     "id": "dopamine",
+     "name": "dopamine"
+    },
+    {
+     "id": "superflat",
+     "name": "Superflat pop"
+    },
+    {
+     "id": "collage",
+     "name": "collage / scrapbook"
+    },
+    {
+     "id": "bauhaus",
+     "name": "Bauhaus poster"
+    }
+   ],
+   "options": [
+    {
+     "label": "Neo-brutalism",
+     "description": "Flat bright fills, thick black outlines, hard offset shadows.",
+     "value": "neo-brutalism",
+     "styles": [
+      "neo-brutalism"
+     ],
+     "preview": "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n┃ FRESH BREAD                        ┃\n┃ BY SEVEN EVERY DAY                 ┃\n┃                                    ┃\n┃ ┌──────────────────┐               ┃\n┃ │ RESERVE A LOAF   │█              ┃\n┃ └──────────────────┘█              ┃\n┃  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀              ┃\n┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛"
+    },
+    {
+     "label": "Raw brutalism / anti-design",
+     "description": "Default-looking controls, system or mono type, visible structure.",
+     "value": "brutalism",
+     "styles": [
+      "brutalism"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ FRESH BREAD BY SEVEN EVERY DAY     │\n│ ------------------------------     │\n│ order before midnight, pick up     │\n│ at the counter from 7am.           │\n│ [Reserve a loaf]  <u>menu</u>      │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Maximalism",
+     "description": "Layered colour, pattern, big mixed type, ornament.",
+     "value": "maximalism",
+     "styles": [
+      "maximalism"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚   │\n│ ▚ ╔═══════════════════════╗ ▚▚▚▚   │\n│ ▚ ║ FRESH BREAD by seven! ║ ▚▚▚▚   │\n│ ▚ ║  ● Reserve a loaf ●   ║ ▚▚▚▚   │\n│ ▚ ╚═══════════════════════╝ ▚▚▚▚   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Kinetic type-first",
+     "description": "One big statement that moves with purpose; everything else still.",
+     "value": "kinetic",
+     "styles": [
+      "kinetic"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ Fresh                              │\n│   bread   ← letters assemble       │\n│ by seven     once, on load         │\n│ every day                          │\n│ [ Reserve a loaf ]                 │\n└────────────────────────────────────┘"
+    }
+   ]
+  },
+  "style_themed": {
+   "header": "Style",
+   "question": "Which themed style? (Other: vintage analog, pixel art, hand-drawn, academia / manuscript)",
+   "multiSelect": false,
+   "maps_to": "Style",
+   "when": {
+    "question": "family",
+    "in": [
+     "Themed & crafted"
+    ]
+   },
+   "typeable": [
+    {
+     "id": "vintage-analog",
+     "name": "vintage analog"
+    },
+    {
+     "id": "pixel",
+     "name": "pixel art"
+    },
+    {
+     "id": "hand-drawn",
+     "name": "hand-drawn"
+    },
+    {
+     "id": "academia",
+     "name": "academia / manuscript"
+    }
+   ],
+   "options": [
+    {
+     "label": "Retro-futurism / Y2K",
+     "description": "Space-age orbits and rounded type, or millennium chrome and bubble gloss.",
+     "value": "retro-futurism",
+     "styles": [
+      "retro-futurism",
+      "y2k"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│         ○ ─ ─ orbit ─ ─ ○          │\n│   FRESH BREAD BY SEVEN             │\n│   ( Reserve a loaf )               │\n│   chrome · bubbles · space age     │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Cyberpunk / HUD",
+     "description": "Near-black ground, thin signal lines, corner brackets, live data.",
+     "value": "hud",
+     "styles": [
+      "hud"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│ ┌─                            ─┐   │\n│   FRESH BREAD // BY SEVEN          │\n│   OVEN 01   212°C   READY          │\n│   [ RESERVE A LOAF ]               │\n│ └─                            ─┘   │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Organic / biophilic",
+     "description": "Plant and mineral colours, soft irregular shapes, natural light.",
+     "value": "organic",
+     "styles": [
+      "organic"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│    ╭──────────────────────╮        │\n│   (  Fresh bread by seven  )       │\n│    ╰──────╮        ╭──────╯        │\n│           ( Reserve )              │\n│   sage · stone · terracotta        │\n└────────────────────────────────────┘"
+    },
+    {
+     "label": "Neo Deco",
+     "description": "Art Deco remixed: arches, chevrons, brass lines on deep colour.",
+     "value": "neo-deco",
+     "styles": [
+      "neo-deco"
+     ],
+     "preview": "┌────────────────────────────────────┐\n│         ╱‾‾‾‾‾‾‾‾‾‾‾‾╲             │\n│        │  FRESH BREAD │            │\n│        │  ◆ SEVEN ◆   │            │\n│        │ [ RESERVE ]  │            │\n│        └──────────────┘            │\n│     brass on deep emerald          │\n└────────────────────────────────────┘"
+    }
+   ]
+  },
+  "ratio": {
+   "header": "Ratio",
+   "question": "How should colour be balanced across the page? (Other: 80/15/5 quiet, 50/40/10 duo split, 60/20/10/10 two accents, monochrome)",
+   "multiSelect": false,
+   "maps_to": "Palette",
+   "options": [
+    {
+     "label": "60/30/10 balanced",
+     "description": "Main ground 60%, second colour 30%, accent 10% for actions and highlights.",
+     "value": "60/30/10",
+     "preview": "ground    ███████████████           60%\nsecondary ████████                  30%\naccent    ██                        10%"
+    },
+    {
+     "label": "70/20/10 restrained",
+     "description": "Mostly one ground with a tinted surface and a sparing accent.",
+     "value": "70/20/10",
+     "preview": "ground    ██████████████████        70%\nsecondary █████                     20%\naccent    ██                        10%"
+    },
+    {
+     "label": "Committed bold colour",
+     "description": "One saturated colour owns 30-60% of the page as whole sections.",
+     "value": "committed",
+     "preview": "brand     ███████████               45%\nground    ███████████               45%\naccent    ██                        10%"
+    },
+    {
+     "label": "Drenched 90/10",
+     "description": "The page is the colour; text and one accent are the rest.",
+     "value": "90/10",
+     "preview": "colour    ██████████████████████    90%\naccent    ██                        10%"
+    }
+   ]
+  },
+  "mood": {
+   "header": "Mood",
+   "question": "Which colour moods fit? Pick up to two. (Other: neon, retro, food, playful, wedding)",
+   "multiSelect": true,
+   "maps_to": "Palette",
+   "typeable_moods": [
+    "neon",
+    "retro",
+    "food",
+    "playful",
+    "wedding"
+   ],
+   "options": [
+    {
+     "label": "Earthy & natural",
+     "description": "Forest, clay, olive, stone.",
+     "value": "earth",
+     "moods": [
+      "earth"
+     ]
+    },
+    {
+     "label": "Cool & fresh",
+     "description": "Blues, teals, mints, icy tones.",
+     "value": "cool",
+     "moods": [
+      "cool"
+     ]
+    },
+    {
+     "label": "Warm & rich",
+     "description": "Amber, orange, wine, spice.",
+     "value": "warm",
+     "moods": [
+      "warm"
+     ]
+    },
+    {
+     "label": "Dark & moody",
+     "description": "Deep grounds with low-key accents.",
+     "value": "dark",
+     "moods": [
+      "dark"
+     ]
+    }
+   ]
+  },
+  "harmony": {
+   "header": "Harmony",
+   "question": "How should the colours relate? (Other: split complementary, triadic)",
+   "multiSelect": false,
+   "maps_to": "Palette",
+   "options": [
+    {
+     "label": "From your product (Recommended)",
+     "description": "Hues come from the product's world; I check them afterwards.",
+     "value": "derive"
+    },
+    {
+     "label": "One hue, many tints",
+     "description": "Monochrome: one hue in several lightness steps.",
+     "value": "mono"
+    },
+    {
+     "label": "Neighbouring hues",
+     "description": "Analogous: hues next to each other on the wheel.",
+     "value": "analogous"
+    },
+    {
+     "label": "Bold opposites",
+     "description": "Complementary: an opposite hue used only as the accent.",
+     "value": "complementary"
+    }
+   ]
+  },
+  "palette_pick": {
+   "header": "Palette",
+   "question": "Which palette direction? (Other: describe your own or give brand hex codes)",
+   "multiSelect": false,
+   "maps_to": "Palette",
+   "dynamic": {
+    "source": "palette.py search",
+    "instructions": "For each mood the user picked (map the label to its mood id: Earthy & natural = earth, Cool & fresh = cool, Warm & rich = warm, Dark & moody = dark, or the typed mood), run `python scripts/palette.py search --mood <id> --mode <light|dark from the Theme answer; both for 'Both'> --limit 12`, then choose three palettes that fit the world and differ from each other, and offer them as options: label = 2-4 plain words naming the palette (for example 'Forest & tomato'), description = bg / text / accent hex with contrast, preview = a role list with hex values and the ratio bars. Make the fourth option 'Derive from brand' (I build a palette from the brand's own colour). Check every offered palette with `palette.py roles` first."
+   },
+   "options": []
+  },
+  "typevoice": {
+   "header": "Type voice",
+   "question": "What voice should the type have? (Other: monospace for developer tools, handwritten accents, rounded)",
+   "multiSelect": false,
+   "maps_to": "Type",
+   "options": [
+    {
+     "label": "Neutral sans",
+     "description": "A clear grotesk or humanist sans; lets the content speak.",
+     "value": "sans"
+    },
+    {
+     "label": "Characterful serif",
+     "description": "A serif with personality for display, a readable text face for body.",
+     "value": "serif"
+    },
+    {
+     "label": "Geometric display",
+     "description": "Circles and straight lines; confident and designed.",
+     "value": "geometric"
+    },
+    {
+     "label": "Condensed or slab",
+     "description": "Tall narrow headlines or sturdy slab serifs; posters and signage.",
+     "value": "condensed"
+    }
+   ]
+  },
+  "headlines": {
+   "header": "Headlines",
+   "question": "How big should headlines be?",
+   "multiSelect": false,
+   "maps_to": "Type",
+   "options": [
+    {
+     "label": "Huge statement",
+     "description": "Headlines are the main visual (6-12rem on desktop).",
+     "value": "huge"
+    },
+    {
+     "label": "Confident, medium",
+     "description": "Clearly the lead, sharing space with images (3-5rem).",
+     "value": "medium"
+    },
+    {
+     "label": "Small & refined",
+     "description": "Modest headlines; images and space carry the page.",
+     "value": "small"
+    }
+   ]
+  },
+  "layout": {
+   "header": "Layout",
+   "question": "Which layout system?",
+   "multiSelect": false,
+   "maps_to": "Layout",
+   "options": [
+    {
+     "label": "Strict grid",
+     "description": "Everything snaps to a visible column grid.",
+     "value": "grid",
+     "styles": [
+      "swiss"
+     ]
+    },
+    {
+     "label": "Asymmetric editorial",
+     "description": "Magazine-like: wide and narrow columns, art-directed images.",
+     "value": "editorial",
+     "styles": [
+      "editorial"
+     ]
+    },
+    {
+     "label": "Modular bento",
+     "description": "One section of tiles sized by importance (not cards everywhere).",
+     "value": "bento",
+     "styles": [
+      "bento"
+     ]
+    },
+    {
+     "label": "Free-form collage",
+     "description": "Layered, overlapping pieces at slight angles.",
+     "value": "collage",
+     "styles": [
+      "collage"
+     ]
+    }
+   ]
+  },
+  "density": {
+   "header": "Density",
+   "question": "How dense should it be?",
+   "multiSelect": false,
+   "maps_to": "Layout",
+   "options": [
+    {
+     "label": "Airy & spacious",
+     "description": "Generous space; few things per screen.",
+     "value": "airy"
+    },
+    {
+     "label": "Balanced",
+     "description": "Comfortable reading with steady rhythm.",
+     "value": "balanced"
+    },
+    {
+     "label": "Dense & information-rich",
+     "description": "Lots on screen for experts who scan.",
+     "value": "dense",
+     "styles": [
+      "data-dense"
+     ]
+    }
+   ]
+  },
+  "corners": {
+   "header": "Corners",
+   "question": "What corner shape?",
+   "multiSelect": false,
+   "maps_to": "Details",
+   "options": [
+    {
+     "label": "Sharp (0-2px)",
+     "description": "Square corners: precise, editorial, brutal.",
+     "value": "sharp"
+    },
+    {
+     "label": "Slightly soft (4-8px)",
+     "description": "Barely rounded: calm and neutral.",
+     "value": "soft"
+    },
+    {
+     "label": "Rounded (12-20px)",
+     "description": "Friendly and modern.",
+     "value": "rounded"
+    },
+    {
+     "label": "Pill & bubbly",
+     "description": "Fully round buttons, big radii: playful.",
+     "value": "pill"
+    }
+   ]
+  },
+  "depth": {
+   "header": "Depth",
+   "question": "How much depth?",
+   "multiSelect": false,
+   "maps_to": "Details",
+   "options": [
+    {
+     "label": "Flat, no shadows",
+     "description": "Depth from colour steps only.",
+     "value": "flat"
+    },
+    {
+     "label": "Subtle elevation",
+     "description": "Soft, small shadows on raised surfaces.",
+     "value": "subtle"
+    },
+    {
+     "label": "Hard offset shadows",
+     "description": "Solid, unblurred shadows (neo-brutalist).",
+     "value": "hard"
+    },
+    {
+     "label": "Rich material depth",
+     "description": "Glass, clay or real materials.",
+     "value": "material"
+    }
+   ]
+  },
+  "imagery": {
+   "header": "Imagery",
+   "question": "What kind of imagery? Pick all that fit.",
+   "multiSelect": true,
+   "maps_to": "Imagery",
+   "options": [
+    {
+     "label": "Real photography",
+     "description": "Photos of the real thing, the place, the people (stock only as labelled stand-ins).",
+     "value": "photo"
+    },
+    {
+     "label": "Product UI in code",
+     "description": "The product's real interface, built in code, as the hero.",
+     "value": "ui"
+    },
+    {
+     "label": "SVG illustration",
+     "description": "Drawn illustration and diagrams.",
+     "value": "illustration"
+    },
+    {
+     "label": "3D renders",
+     "description": "Rendered objects or scenes.",
+     "value": "3d"
+    }
+   ]
+  },
+  "icons": {
+   "header": "Icons",
+   "question": "Which icon style? Icons are always SVG. (Other: duotone)",
+   "multiSelect": false,
+   "maps_to": "Details",
+   "options": [
+    {
+     "label": "Thin line",
+     "description": "Light 1-1.5px strokes; refined.",
+     "value": "thin"
+    },
+    {
+     "label": "Regular line",
+     "description": "1.5-2px strokes; clear at small sizes.",
+     "value": "regular"
+    },
+    {
+     "label": "Solid filled",
+     "description": "Filled shapes; bold and compact.",
+     "value": "solid"
+    },
+    {
+     "label": "As few as possible",
+     "description": "Icons only where they help people find something.",
+     "value": "minimal"
+    }
+   ]
+  },
+  "three_d": {
+   "header": "3D",
+   "question": "How much 3D?",
+   "multiSelect": false,
+   "maps_to": "Imagery",
+   "options": [
+    {
+     "label": "No 3D",
+     "description": "Flat or photographic only.",
+     "value": "none"
+    },
+    {
+     "label": "Small 3D accents",
+     "description": "A few rendered objects or tilted elements.",
+     "value": "accents"
+    },
+    {
+     "label": "One 3D hero piece",
+     "description": "One 3D object or scene as the bright moment.",
+     "value": "hero"
+    },
+    {
+     "label": "3D-led experience",
+     "description": "The experience is 3D: interactive, explorable.",
+     "value": "led"
+    }
+   ]
+  },
+  "motion": {
+   "header": "Motion",
+   "question": "How much motion? Sections never fade in on scroll (it's on your avoid list).",
+   "multiSelect": false,
+   "maps_to": "Motion",
+   "options": [
+    {
+     "label": "Functional only (Recommended)",
+     "description": "Hover, press, open and close; nothing decorative.",
+     "value": "functional"
+    },
+    {
+     "label": "Expressive micro-interactions",
+     "description": "Delightful responses on buttons, toggles and cards.",
+     "value": "micro"
+    },
+    {
+     "label": "Scroll-driven story",
+     "description": "One pinned section that tells a story as you scroll.",
+     "value": "scroll"
+    },
+    {
+     "label": "Kinetic headline",
+     "description": "One headline that moves once, on load.",
+     "value": "kinetic",
+     "styles": [
+      "kinetic"
+     ]
+    }
+   ]
+  },
+  "motion_feel": {
+   "header": "Motion feel",
+   "question": "What should motion feel like?",
+   "multiSelect": false,
+   "maps_to": "Motion",
+   "options": [
+    {
+     "label": "Snappy & precise",
+     "description": "Fast (120-200ms), firm ease-out.",
+     "value": "snappy"
+    },
+    {
+     "label": "Smooth & calm",
+     "description": "Slower (250-400ms), gentle easing.",
+     "value": "smooth"
+    },
+    {
+     "label": "Springy & playful",
+     "description": "Small overshoot and bounce.",
+     "value": "springy"
+    },
+    {
+     "label": "Mechanical & instant",
+     "description": "Steps or no easing at all.",
+     "value": "mechanical"
+    }
+   ]
+  },
+  "three_d_kind": {
+   "header": "3D kind",
+   "question": "Which kind of 3D? (Other: low-poly, chrome object, 3D product viewer, scroll-driven 3D, CSS 3D tilt)",
+   "multiSelect": false,
+   "maps_to": "Imagery",
+   "when": {
+    "question": "three_d",
+    "in": [
+     "Small 3D accents",
+     "One 3D hero piece",
+     "3D-led experience"
+    ]
+   },
+   "typeable": [
+    {
+     "id": "3d-low-poly",
+     "name": "low-poly"
+    },
+    {
+     "id": "3d-chrome",
+     "name": "chrome object"
+    },
+    {
+     "id": "3d-viewer",
+     "name": "3D product viewer"
+    },
+    {
+     "id": "3d-scroll",
+     "name": "scroll-driven 3D"
+    },
+    {
+     "id": "3d-css",
+     "name": "CSS 3D tilt"
+    }
+   ],
+   "options": [
+    {
+     "label": "Soft clay / gummy",
+     "description": "Matte toy-like renders, or glossy jelly objects.",
+     "value": "3d-clay",
+     "styles": [
+      "3d-clay",
+      "3d-gummy"
+     ]
+    },
+    {
+     "label": "Realistic product render",
+     "description": "Studio-lit render of the real product.",
+     "value": "3d-product",
+     "styles": [
+      "3d-product"
+     ]
+    },
+    {
+     "label": "Isometric illustration",
+     "description": "30-degree diagrams of systems and places.",
+     "value": "3d-isometric",
+     "styles": [
+      "3d-isometric"
+     ]
+    },
+    {
+     "label": "Interactive WebGL scene",
+     "description": "A real-time scene people can rotate or play with.",
+     "value": "3d-webgl",
+     "styles": [
+      "3d-webgl"
+     ]
+    }
+   ]
+  },
+  "references": {
+   "header": "References",
+   "free_text": true,
+   "maps_to": "World",
+   "question": "Share one to three sites or screenshots you love, and say what you love about each."
+  },
+  "extra_avoid": {
+   "header": "Avoid",
+   "free_text": true,
+   "maps_to": "Refuses",
+   "question": "Anything to avoid beyond your standing avoid list? (Fonts, colours, effects, competitors' looks.)"
+  }
+ }
+}
