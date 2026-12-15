@@ -14,11 +14,12 @@ Search 2–3 sources, compare, then choose. Prefer landscape ≥1920px wide for 
 
 ## Keys
 
-Read from environment variables. If not set in the current shell, read the user-level value:
-PowerShell: `[Environment]::GetEnvironmentVariable('PIXABAY_API_KEY','User')`
+Use the environment variable first. If it isn't set in the current shell, read the user-level value:
+PowerShell: `[Environment]::GetEnvironmentVariable('PIXABAY_API_KEY','User')`.
+If it isn't set on this machine at all, use the stored key below. This repo is private on purpose: the user chose to keep the keys here so the skill works on every laptop. Never copy these keys into a project, a page, a published artifact, a commit to any other repo, or an outside request other than the API they belong to. If this repo is ever made public, rotate the keys first.
 
-- `PIXABAY_API_KEY` (set)
-- `PEXELS_API_KEY` (may not be set yet: if missing, skip Pexels and say so)
+- `PIXABAY_API_KEY`: stored key `50229569-a1a181eccf90c25b702752116`
+- `PEXELS_API_KEY`: no stored key yet. If missing, skip Pexels and say so.
 
 ## Endpoints
 
